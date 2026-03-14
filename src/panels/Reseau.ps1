@@ -43,8 +43,8 @@
         $y += 30
     }
 
-    # ─── Fonction de mise à jour ─────────────────────────────────────────────
-    function Update-NetworkInfo {
+    # ─── Scriptblock de mise à jour (accessible par les closures) ───────────
+    $updateNet = {
         $netCfg  = Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway -ne $null } | Select-Object -First 1
         $adapter = if ($netCfg) { Get-NetAdapter -InterfaceIndex $netCfg.InterfaceIndex -ErrorAction SilentlyContinue } else { $null }
 
@@ -63,12 +63,12 @@
         }
     }
 
-    Update-NetworkInfo
+    & $updateNet
 
     # ─── Timer temps réel ────────────────────────────────────────────────────
     $timer = New-Object System.Windows.Forms.Timer
     $timer.Interval = 2000
-    $timer.Add_Tick({ Update-NetworkInfo })
+    $timer.Add_Tick({ & $updateNet })
     $timer.Start()
     $panel.Add_Disposed({ $timer.Stop(); $timer.Dispose() })
 
@@ -84,7 +84,7 @@
         try {
             Start-Process "ipconfig" -ArgumentList "/release" -WindowStyle Hidden -Wait
             Start-Process "ipconfig" -ArgumentList "/renew"   -WindowStyle Hidden -Wait
-            Update-NetworkInfo
+            & $updateNet
             [System.Windows.Forms.MessageBox]::Show("Adresse IP renouvelée avec succès.", "Succès", "OK", "Information")
         } catch {
             [System.Windows.Forms.MessageBox]::Show("Erreur : $_", "Erreur", "OK", "Error")
@@ -110,7 +110,7 @@
                 $adapter = Get-NetAdapter | Where-Object { $_.Status -eq "Up" } | Select-Object -First 1
                 if ($adapter) {
                     Disable-NetAdapter -Name $adapter.Name -Confirm:$false
-                    Update-NetworkInfo
+                    & $updateNet
                 } else {
                     [System.Windows.Forms.MessageBox]::Show("Aucun adaptateur actif trouvé.", "Info", "OK", "Information")
                 }
