@@ -8,6 +8,6 @@
     $label.AutoSize = $true
     $label.Location = New-Object System.Drawing.Point(20, 20)
 
-    $panel.Controls.Add($label)
+    [void]$panel.Controls.Add($label)
     return $panel
 }

@@ -11,7 +11,7 @@
     $lblTitre.Font     = New-Object System.Drawing.Font("Segoe UI", 16, [System.Drawing.FontStyle]::Bold)
     $lblTitre.AutoSize = $true
     $lblTitre.Location = New-Object System.Drawing.Point(20, 20)
-    $panel.Controls.Add($lblTitre)
+    [void]$panel.Controls.Add($lblTitre)
 
     # ─── Groupe liste ─────────────────────────────────────────────────────────
     $group = New-Object System.Windows.Forms.GroupBox
@@ -19,17 +19,17 @@
     $group.Font     = $font
     $group.Size     = New-Object System.Drawing.Size(500, 260)
     $group.Location = New-Object System.Drawing.Point(20, 65)
-    $panel.Controls.Add($group)
+    [void]$panel.Controls.Add($group)
 
     $listBox = New-Object System.Windows.Forms.ListBox
     $listBox.Font     = $font
     $listBox.Size     = New-Object System.Drawing.Size(460, 210)
     $listBox.Location = New-Object System.Drawing.Point(15, 25)
-    $group.Controls.Add($listBox)
+    [void]$group.Controls.Add($listBox)
 
     function Refresh-Printers {
         $listBox.Items.Clear()
-        Get-Printer | Sort-Object Name | ForEach-Object { $listBox.Items.Add($_.Name) }
+        Get-Printer | Sort-Object Name | ForEach-Object { [void]$listBox.Items.Add($_.Name) }
     }
     Refresh-Printers
 
@@ -40,7 +40,7 @@
     $btnActualiser.Location = New-Object System.Drawing.Point(20, 345)
     $btnActualiser.Font     = $font
     $btnActualiser.Add_Click({ Refresh-Printers })
-    $panel.Controls.Add($btnActualiser)
+    [void]$panel.Controls.Add($btnActualiser)
 
     $btnSupprimer = New-Object System.Windows.Forms.Button
     $btnSupprimer.Text      = "Supprimer"
@@ -67,7 +67,7 @@
             }
         }
     })
-    $panel.Controls.Add($btnSupprimer)
+    [void]$panel.Controls.Add($btnSupprimer)
 
     $btnAjouter = New-Object System.Windows.Forms.Button
     $btnAjouter.Text     = "Ajouter"
@@ -78,7 +78,7 @@
         # Ouvre l'assistant d'ajout d'imprimante Windows
         Start-Process "rundll32.exe" -ArgumentList "printui.dll,PrintUIEntry /il"
     })
-    $panel.Controls.Add($btnAjouter)
+    [void]$panel.Controls.Add($btnAjouter)
 
     return $panel
 }
