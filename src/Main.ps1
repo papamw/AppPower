@@ -17,11 +17,11 @@ $form.StartPosition = "CenterScreen"
 # ─── Zone de contenu ─────────────────────────────────────────────────────────
 $contentPanel = New-Object System.Windows.Forms.Panel
 $contentPanel.Dock = "Fill"
-$form.Controls.Add($contentPanel)
+[void]$form.Controls.Add($contentPanel)
 
 function Show-Panel($newPanel) {
     $contentPanel.Controls.Clear()
-    $contentPanel.Controls.Add($newPanel)
+    [void]$contentPanel.Controls.Add($newPanel)
 }
 
 # ─── Menu ─────────────────────────────────────────────────────────────────────
@@ -39,7 +39,7 @@ $menuImprimante.Add_Click({ Show-Panel (New-ImprimantesPanel) })
 
 $menuStrip.Items.AddRange(@($menuSystem, $menuReseau, $menuFichier, $menuImprimante))
 $form.MainMenuStrip = $menuStrip
-$form.Controls.Add($menuStrip)
+[void]$form.Controls.Add($menuStrip)
 
 # ─── Panel par défaut ────────────────────────────────────────────────────────
 $form.Add_Shown({ Show-Panel (New-SystemePanel) })

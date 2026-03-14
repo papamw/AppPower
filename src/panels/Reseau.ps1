@@ -11,7 +11,7 @@
     $lblTitre.Font     = New-Object System.Drawing.Font("Segoe UI", 16, [System.Drawing.FontStyle]::Bold)
     $lblTitre.AutoSize = $true
     $lblTitre.Location = New-Object System.Drawing.Point(20, 20)
-    $panel.Controls.Add($lblTitre)
+    [void]$panel.Controls.Add($lblTitre)
 
     # ─── Groupe infos réseau ─────────────────────────────────────────────────
     $group = New-Object System.Windows.Forms.GroupBox
@@ -19,7 +19,7 @@
     $group.Font     = $font
     $group.Size     = New-Object System.Drawing.Size(520, 185)
     $group.Location = New-Object System.Drawing.Point(20, 65)
-    $panel.Controls.Add($group)
+    [void]$panel.Controls.Add($group)
 
     # Étiquettes fixes
     $staticLabels = @("Adaptateur :", "Adresse IP :", "Passerelle :", "DNS :", "État :")
@@ -32,13 +32,13 @@
         $l.Font     = $fontBold
         $l.AutoSize = $true
         $l.Location = New-Object System.Drawing.Point(15, $y)
-        $group.Controls.Add($l)
+        [void]$group.Controls.Add($l)
 
         $v = New-Object System.Windows.Forms.Label
         $v.Font     = $font
         $v.AutoSize = $true
         $v.Location = New-Object System.Drawing.Point(140, $y)
-        $group.Controls.Add($v)
+        [void]$group.Controls.Add($v)
         $valControls[$lbl] = $v
         $y += 30
     }
@@ -93,7 +93,7 @@
             $btnRenouveler.Text    = "Renouveler l'adresse IP"
         }
     })
-    $panel.Controls.Add($btnRenouveler)
+    [void]$panel.Controls.Add($btnRenouveler)
 
     $btnDeconnecter = New-Object System.Windows.Forms.Button
     $btnDeconnecter.Text      = "Déconnecter le réseau"
@@ -119,7 +119,7 @@
             }
         }
     })
-    $panel.Controls.Add($btnDeconnecter)
+    [void]$panel.Controls.Add($btnDeconnecter)
 
     return $panel
 }
