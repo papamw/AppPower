@@ -1,0 +1,27 @@
+# Logs
+*.log
+
+# Données temporaires / cache
+Temp/
+temp/
+Cache/
+cache/
+*.tmp
+
+# Fichiers de configuration locaux (secrets, chemins machines)
+config.local.ps1
+*.local.json
+*.local.ps1
+
+# Visual Studio Code
+.vscode/
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# PowerShell compiled / binary output
+bin/
+out/
+dist/
